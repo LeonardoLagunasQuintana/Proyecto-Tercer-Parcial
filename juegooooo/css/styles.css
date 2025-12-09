@@ -1,0 +1,27 @@
+  body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 50px;
+            background-color: #b9def0;
+        }
+        h1 {
+            color: #333;
+        }
+        .opciones {
+            margin: 20px 0;
+        }
+        .opciones a {
+            margin: 0 10px;
+            padding: 10px 20px;
+            text-decoration: none;
+            background-color: #4CAF50;
+            color: white;
+            border-radius: 5px;
+        }
+        .opciones a:hover {
+            background-color: #28d4ff;
+        }
+        #resultado {
+            margin-top: 20px;
+            font-size: 18px;
+        }

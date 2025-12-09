@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juego de Piedra, Papel o Tijeras</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div id="juego">
+        <h2>Juego de Piedra, Papel o Tijeras</h2>
+        <p>Elige tu opción haciendo clic en uno de los enlaces abajo:</p>
+        <nav>
+            <div class="boxmenu"><a href="#" onclick="jugar('papel')" class="btnmenu"><img src="img/papel.png" width="50px"></a></div>
+            <div class="boxmenu"><a href="#" onclick="jugar('piedra')" class="btnmenu"><img src="img/piedra.png" width="50px"></a></div>
+            <div class="boxmenu"><a href="#" onclick="jugar('tijeras')" class="btnmenu"><img src="img/tijeras.jpg" width="50px"></a></div>
+        </nav>
+        <div id="resultado">
+
+        </div>
+    </div>
+
+    <script>
+        let usuarioActual = '';
+
+        const login = () => {
+            const usuario = prompt('Ingresa tu usuario:');
+            const contrasena = prompt('Ingresa tu contraseña:');
+
+            if ((usuario === 'Profesor' && contrasena === '2025') || (usuario === 'Leo' && contrasena === 'ballin')) {
+                usuarioActual = usuario;
+            } else {
+                alert('Usuario o contraseña incorrecta. Inténtalo de nuevo.');
+                login(); 
+            }
+        };
+
+        const jugar = (eleccionUsuario) => {
+            const usuario2 = prompt('Ingresa el usuario del segundo jugador:');
+            const contrasena2 = prompt('Ingresa la contraseña del segundo jugador:');
+
+            let eleccionComputadora = '';
+            if (usuario2 === usuarioActual) {
+                alert('El segundo usuario no puede ser el mismo que el primero.');
+                return;
+            } else if ((usuario2 === 'Profesor' && contrasena2 === '2025') || (usuario2 === 'Leo' && contrasena2 === 'ballin')) {
+
+                eleccionComputadora = prompt('Segundo jugador, elige: piedra, papel o tijeras');
+                while (!['piedra', 'papel', 'tijeras'].includes(eleccionComputadora)) {
+                    eleccionComputadora = prompt('Elección inválida. Segundo jugador, elige: piedra, papel o tijeras');
+                }
+            } else {
+                alert('Usuario o contraseña del segundo jugador incorrecta.');
+                return;
+            }
+            
+            let resultado = '';
+            if (eleccionUsuario === eleccionComputadora) {
+                resultado = '¡Empate!';
+            } else {
+                if (eleccionUsuario === 'piedra') {
+                    if (eleccionComputadora === 'tijeras') {
+                        resultado = '¡Ganaste!';
+                    } else {
+                        resultado = '¡Perdiste!';
+                    }
+                } else if (eleccionUsuario === 'papel') {
+                    if (eleccionComputadora === 'piedra') {
+                        resultado = '¡Ganaste!';
+                    } else {
+                        resultado = '¡Perdiste!';
+                    }
+                } else if (eleccionUsuario === 'tijeras') {
+                    if (eleccionComputadora === 'papel') {
+                        resultado = '¡Ganaste!';
+                    } else {
+                        resultado = '¡Perdiste!';
+                    }
+                }
+            }
+            
+            let mensaje = 'Tú (' + usuarioActual + ') elegiste: ' + eleccionUsuario + '. ';
+            mensaje = mensaje + 'El segundo jugador (' + usuario2 + ') eligió: ' + eleccionComputadora + '. ';
+            mensaje = mensaje + resultado;
+            alert(mensaje);
+        };
+
+        login();
+    </script>
+</body>
+</html>
